@@ -423,3 +423,295 @@ button {
   font-size: 11px;
 }
 
+
+/* BHASKAR ADVANCED CHARACTER CREATOR */
+
+.cc-page {
+  padding: 22px 16px 35px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.cc-heading {
+  margin-bottom: 22px;
+}
+
+.cc-tag {
+  color: #d5ad66;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.cc-heading h2 {
+  font-size: 27px;
+  margin: 12px 0 8px;
+}
+
+.cc-heading p,
+.cc-library-heading p {
+  color: #99a7ba;
+  font-size: 12px;
+}
+
+.cc-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 17px;
+}
+
+.cc-preview-card,
+.cc-editor,
+.cc-library {
+  background: #172233;
+  border: 1px solid #2b394d;
+  border-radius: 16px;
+  padding: 17px;
+  min-width: 0;
+}
+
+.cc-preview-title,
+.cc-library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cc-preview-title b {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.cc-preview-title small {
+  display: block;
+  color: #99a7ba;
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.cc-live {
+  color: #78dba1;
+  font-size: 10px;
+}
+
+.cc-preview {
+  height: 320px;
+  margin-top: 14px;
+  border-radius: 12px;
+  background: radial-gradient(circle, #34445b, #111b2b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cc-preview svg {
+  height: 100%;
+  max-width: 100%;
+  width: auto;
+}
+
+.cc-preview-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 13px;
+  gap: 8px;
+}
+
+.cc-preview-footer span {
+  font-size: 13px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.cc-preview-footer small {
+  font-size: 8px;
+  color: #99a7ba;
+}
+
+.cc-editor h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.cc-editor label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #d5ad66;
+  font-size: 12px;
+}
+
+.cc-editor input,
+.cc-editor select {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #101522;
+  color: white;
+  border: 1px solid #35445b;
+  font-size: 14px;
+}
+
+.cc-editor input[type="color"] {
+  padding: 4px;
+  height: 46px;
+}
+
+.cc-color-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cc-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #64748b;
+  cursor: pointer;
+}
+
+.cc-swatch[data-selected="skin"] {
+  outline: 2px solid #d5ad66;
+  outline-offset: 3px;
+}
+
+.cc-divider {
+  height: 1px;
+  background: #35445b;
+  margin: 23px 0;
+}
+
+.cc-save {
+  width: 100%;
+  padding: 15px;
+  margin-top: 23px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#e0c18a,#b78a47);
+  color: #172033;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+.cc-status {
+  color: #78dba1;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.cc-library {
+  margin-top: 20px;
+}
+
+.cc-library-heading {
+  margin-bottom: 18px;
+}
+
+.cc-library-heading h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.cc-library-heading > span {
+  color: #d5ad66;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.cc-empty {
+  padding: 25px 10px;
+  text-align: center;
+  color: #99a7ba;
+  font-size: 13px;
+}
+
+.cc-saved {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #35445b;
+}
+
+.cc-mini {
+  width: 55px;
+  height: 68px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.cc-mini svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cc-saved-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-saved-info b,
+.cc-saved-info small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.cc-saved-info b {
+  font-size: 12px;
+}
+
+.cc-saved-info small {
+  font-size: 9px;
+  color: #99a7ba;
+  margin-top: 5px;
+}
+
+.cc-saved-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cc-saved-actions button {
+  padding: 6px;
+  border: 1px solid #35445b;
+  background: #263349;
+  color: white;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+@media (min-width: 700px) {
+  .cc-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .cc-preview-card {
+    position: sticky;
+    top: 15px;
+  }
+
+  .cc-preview {
+    height: 440px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cc-saved {
+    gap: 7px;
+  }
+
+  .cc-saved-actions button {
+    padding: 5px;
+  }
+}
+
