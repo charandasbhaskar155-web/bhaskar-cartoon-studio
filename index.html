@@ -8,7 +8,7 @@
 
   <title>Bhaskar Cartoon Studio</title>
 
-  <link rel="stylesheet" href="css/app.css?v=4">
+  <link rel="stylesheet" href="css/app.css?v=5">
 
   <style>
     .cc-page { padding:22px 16px 35px; max-width:1000px; margin:auto; }
@@ -51,7 +51,12 @@
     .cc-saved-info small { font-size:9px; color:#99a7ba; margin-top:5px; }
     .cc-saved-actions { display:flex; flex-direction:column; gap:5px; }
     .cc-saved-actions button { padding:6px; border:1px solid #35445b; background:#263349; color:white; border-radius:6px; font-size:10px; }
-    @media(min-width:700px) { .cc-layout { grid-template-columns:1fr 1fr; align-items:start; } .cc-preview-card { position:sticky; top:15px; } .cc-preview { height:440px; } }
+
+    @media(min-width:700px) {
+      .cc-layout { grid-template-columns:1fr 1fr; align-items:start; }
+      .cc-preview-card { position:sticky; top:15px; }
+      .cc-preview { height:440px; }
+    }
   </style>
 </head>
 
@@ -69,11 +74,14 @@
 </header>
 
 <main id="app">
+
   <section class="welcome">
     <span class="tag">PROFESSIONAL CREATIVE STUDIO</span>
     <h2>Create Your<br>Own Animation.</h2>
     <p>अपनी कल्पना को शानदार Animation Videos में बदलें।</p>
-    <button class="primary-btn" onclick="BhaskarNavigation.open('create')">＋ Create New Project</button>
+    <button class="primary-btn" onclick="BhaskarNavigation.open('create')">
+      ＋ Create New Project
+    </button>
     <div class="welcome-footer">BHASKAR CARTOON STUDIO</div>
   </section>
 
@@ -84,6 +92,7 @@
     </div>
 
     <div class="feature-grid">
+
       <button class="feature" onclick="BhaskarNavigation.open('characters')">
         <span class="feature-icon">👤</span>
         <b>Character Studio</b>
@@ -119,6 +128,7 @@
         <b>My Projects</b>
         <small>आपके सभी प्रोजेक्ट</small>
       </button>
+
     </div>
   </section>
 
@@ -127,23 +137,54 @@
       <h3>Recent Projects</h3>
       <p>आपके बनाए हुए वीडियो</p>
     </div>
+
     <div id="project-list" class="empty-state">
       <div class="empty-icon">＋</div>
       <p>No Projects Yet</p>
       <small>अपनी पहली Animation Story बनाएँ।</small>
     </div>
   </section>
+
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="BhaskarNavigation.open('home')"><span>⌂</span><small>Home</small></button>
-  <button class="nav-item" onclick="BhaskarNavigation.open('characters')"><span>◉</span><small>Characters</small></button>
-  <button class="nav-item" onclick="BhaskarNavigation.open('create')"><span>＋</span><small>Create</small></button>
-  <button class="nav-item" onclick="BhaskarNavigation.open('projects')"><span>▤</span><small>Projects</small></button>
+  <button class="nav-item active" onclick="BhaskarNavigation.open('home')">
+    <span>⌂</span>
+    <small>Home</small>
+  </button>
+
+  <button class="nav-item" onclick="BhaskarNavigation.open('characters')">
+    <span>◉</span>
+    <small>Characters</small>
+  </button>
+
+  <button class="nav-item" onclick="BhaskarNavigation.open('create')">
+    <span>＋</span>
+    <small>Create</small>
+  </button>
+
+  <button class="nav-item" onclick="BhaskarNavigation.open('projects')">
+    <span>▤</span>
+    <small>Projects</small>
+  </button>
 </nav>
+
+<!-- =================================
+     BHASKAR STUDIO CORE MODULES
+================================= -->
 
 <script src="js/storage.js"></script>
 <script src="js/characters.js"></script>
+<script src="js/wardrobe.js"></script>
+<script src="js/environment.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/motions.js"></script>
+
+<!-- =================================
+     MAIN APPLICATION FILES
+================================= -->
+
 <script src="js/navigation.js"></script>
 <script src="js/app.js"></script>
 
