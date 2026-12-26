@@ -1,25 +1,30 @@
 
 window.BhaskarNavigation = {
   open(page) {
-    const pages = {
-      home: ["Bhaskar Cartoon Studio", "आपका Animation Studio तैयार है।"],
-      create: ["New Project", "यहाँ नई कहानी का प्रोजेक्ट बनाया जाएगा।"],
-      characters: ["Character Studio", "यहाँ किरदार चुनें, बनाएँ और सेव करें।"],
-      story: ["Story Studio", "यहाँ कहानी को अलग-अलग Scenes में बाँटा जाएगा।"],
-      animation: ["Animation Studio", "यहाँ Character Actions और Movements होंगे।"],
-      backgrounds: ["Background Library", "यहाँ कहानी के अनुसार Background चुनें।"],
-      audio: ["Audio Studio", "यहाँ Voice, Music और Sound Effects होंगे।"],
-      projects: ["My Projects", "आपके सेव किए गए प्रोजेक्ट यहाँ दिखेंगे।"]
-    };
+    if (page === "characters") {
+      BhaskarCharacters.open();
+      this.setActive(page);
+      return;
+    }
 
-    const data = pages[page] || pages.home;
+    const pages = {
+      home: ["Home", "आपका Animation Studio तैयार है।"],
+      create: ["New Project", "यहाँ नया Animation Project बनाया जाएगा।"],
+      story: ["Story Studio", "यहाँ कहानी को Scenes में बाँटा जाएगा।"],
+      animation: ["Animation Studio", "यहाँ Character Actions और Movements होंगे।"],
+      backgrounds: ["Background Library", "यहाँ Background चुनें।"],
+      audio: ["Audio Studio", "यहाँ Voice और Music जोड़ें।"],
+      projects: ["My Projects", "आपके सेव किए हुए प्रोजेक्ट यहाँ दिखेंगे।"]
+    };
 
     if (page === "home") {
       location.reload();
       return;
     }
 
-    document.querySelector("#app").innerHTML = `
+    const data = pages[page] || pages.home;
+
+    document.getElementById("app").innerHTML = `
       <section class="page-message">
         <h2>${data[0]}</h2>
         <p>${data[1]}</p>
@@ -29,10 +34,14 @@ window.BhaskarNavigation = {
       </section>
     `;
 
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.classList.toggle(
+    this.setActive(page);
+  },
+
+  setActive(page) {
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.classList.toggle(
         "active",
-        btn.dataset.page === page
+        button.dataset.page === page
       );
     });
   }
