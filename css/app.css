@@ -296,3 +296,130 @@ button {
   background: var(--gold);
   color: #111b2b;
 }
+
+
+.character-page {
+  padding: 20px 16px;
+}
+
+.character-heading {
+  margin-bottom: 22px;
+}
+
+.character-heading h2 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.character-heading p,
+.library-info {
+  color: #99a7ba;
+  font-size: 12px;
+}
+
+.character-box {
+  background: #172233;
+  border: 1px solid #2b394d;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.character-box h3 {
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+
+.character-box label {
+  display: block;
+  font-size: 12px;
+  color: #d5ad66;
+  margin: 14px 0 7px;
+}
+
+.character-box input,
+.character-box select {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #35445b;
+  background: #101522;
+  color: white;
+  font-size: 14px;
+}
+
+.character-box input[type="color"] {
+  padding: 4px;
+  height: 48px;
+}
+
+.save-character {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#e0c18a,#b78a47);
+  color: #172033;
+  font-weight: bold;
+}
+
+.character-status {
+  margin-top: 12px;
+  color: #79d9a1;
+  font-size: 12px;
+}
+
+.saved-character {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 0;
+  border-bottom: 1px solid #303d53;
+}
+
+.character-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.character-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.character-details b,
+.character-details small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.character-details small {
+  font-size: 10px;
+  color: #99a7ba;
+  margin-top: 4px;
+}
+
+.character-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.character-actions button {
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid #35445b;
+  background: #263349;
+  color: white;
+  font-size: 11px;
+}
+
