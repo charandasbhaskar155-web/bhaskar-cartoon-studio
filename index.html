@@ -2,348 +2,102 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhaskar Cartoon Studio</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{background:#172b4d;padding:16px;text-align:center}
-header h2{margin:0;color:#ffd166}
-header p{margin:6px 0 0;font-size:13px;color:#d8e5ff}
-main{max-width:850px;margin:auto;padding:14px}
-.panel{background:#1c2a40;padding:14px;border-radius:12px;margin-bottom:14px}
-label{display:block;margin:12px 0 6px;font-weight:bold}
-textarea,select,input{
-width:100%;padding:12px;border:0;border-radius:8px;
-background:#f4f6fa;color:#172033;font-size:15px
-}
-textarea{min-height:145px;resize:vertical}
-button{
-border:0;border-radius:8px;padding:12px 14px;
-font-weight:bold;background:#ffd166;color:#172033;
-margin:5px 3px;cursor:pointer
-}
-button.secondary{background:#5b8def;color:white}
-button.danger{background:#e76f51;color:white}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.row>*{flex:1;min-width:120px}
-#stage{
-width:100%;max-width:420px;margin:12px auto;
-background:#d9f1ff;border:4px solid white;border-radius:8px;
-overflow:hidden
-}
-canvas{display:block;width:100%;height:auto}
-#characters{display:flex;flex-wrap:wrap;gap:8px}
-.person{background:#30435f;padding:9px;border-radius:8px;flex:1;min-width:140px}
-.small{font-size:12px;color:#c5d4e9}
-#status{color:#ffd166;min-height:22px}
-footer{text-align:center;color:#9fb0c8;font-size:12px;padding:20px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Bhaskar Cartoon Studio - Create your own cartoon animations">
+  <title>Bhaskar Cartoon Studio</title>
+
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-<header>
-<h2>🎬 Bhaskar Cartoon Studio</h2>
-<p>अपनी कहानी लिखें और कार्टून बनाएं</p>
-</header>
 
-<main>
-<div class="panel">
-<h3>📖 अपनी कहानी लिखें</h3>
-<p class="small">हर डायलॉग इस तरह लिखें: राम: नमस्ते श्याम!<br>श्याम: कैसे हो राम?</p>
-<textarea id="script">राम: अरे श्याम! आज तुम इतने खुश क्यों हो?
-श्याम: क्योंकि आज मैंने एक नई कार खरीदी है!
-राम: अच्छा! कहां है तुम्हारी कार?
-श्याम: सपना में खड़ी है!
-राम: अरे भाई! सपने में तो मैं भी करोड़पति हूं!</textarea>
-<button onclick="makeCharacters()">किरदार पहचानें</button>
-<div id="status"></div>
-</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <div>
+        <h1>Bhaskar Studio</h1>
+        <p>Cartoon Animation Maker</p>
+      </div>
+    </div>
+    <button class="profile-btn" aria-label="Profile">👤</button>
+  </header>
 
-<div class="panel">
-<h3>🎭 वीडियो सेटिंग</h3>
-<div class="row">
-<div>
-<label>वीडियो आकार</label>
-<select id="ratio" onchange="resizeStage()">
-<option value="portrait">9:16 मोबाइल वीडियो</option>
-<option value="landscape">16:9 YouTube वीडियो</option>
-</select>
-</div>
-<div>
-<label>बैकग्राउंड</label>
-<select id="background" onchange="drawScene()">
-<option value="village">गाँव</option>
-<option value="home">घर</option>
-<option value="school">स्कूल</option>
-<option value="city">शहर</option>
-<option value="forest">जंगल</option>
-</select>
-</div>
-</div>
-</div>
+  <main id="app">
 
-<div class="panel">
-<h3>👥 किरदार और आवाज</h3>
-<div id="characters" class="small">पहले कहानी के किरदार पहचानें।</div>
-</div>
+    <section class="welcome">
+      <span class="tag">CREATIVE STUDIO</span>
+      <h2>अपनी कहानी को<br>Animation में बदलें!</h2>
+      <p>अपनी कल्पना से मजेदार Cartoon Videos बनाएँ।</p>
+      <button class="primary-btn" data-page="create">
+        ＋ नया प्रोजेक्ट बनाएँ
+      </button>
+    </section>
 
-<div class="panel">
-<h3>🎨 कार्टून वीडियो स्क्रीन</h3>
-<div id="stage">
-<canvas id="canvas" width="360" height="640"></canvas>
-</div>
-<div class="row">
-<button onclick="playStory()">▶ कहानी चलाएं</button>
-<button class="secondary" onclick="stopStory()">⏹ रोकें</button>
-<button class="secondary" onclick="downloadImage()">📷 PNG डाउनलोड</button>
-</div>
-<p class="small">स्थिति: <span id="playStatus">तैयार</span></p>
-</div>
-</main>
+    <section class="section">
+      <h3>आप क्या बनाना चाहते हैं?</h3>
 
-<footer>Bhaskar Cartoon Studio • शुरुआती मोबाइल वर्जन</footer>
+      <div class="feature-grid">
+        <button class="feature" data-page="characters">
+          <span>🧑‍🎤</span>
+          <b>Characters</b>
+          <small>किरदार बनाएँ</small>
+        </button>
 
-<script>
-const canvas=document.getElementById("canvas");
-const ctx=canvas.getContext("2d");
-let people=[];
-let lines=[];
-let current=0;
-let playing=false;
-let mouthTimer=null;
-let activePerson="";
-let colors=["#f4a261","#8ecae6","#cdb4db","#90be6d","#ffafcc","#f9c74f"];
+        <button class="feature" data-page="story">
+          <span>📖</span>
+          <b>Story Studio</b>
+          <small>कहानी बनाएँ</small>
+        </button>
 
-function resizeStage(){
- const ratio=document.getElementById("ratio").value;
- canvas.width=ratio==="portrait"?360:640;
- canvas.height=ratio==="portrait"?640:360;
- drawScene();
-}
-function parseStory(){
- const raw=document.getElementById("script").value.split("\n");
- lines=[];
- raw.forEach(line=>{
-  const p=line.indexOf(":");
-  if(p>0){
-   const name=line.slice(0,p).trim();
-   const dialogue=line.slice(p+1).trim();
-   if(name&&dialogue) lines.push({name,dialogue});
-  }
- });
-}
-function makeCharacters(){
- parseStory();
- const names=[...new Set(lines.map(x=>x.name))];
- people=names.map((name,i)=>({
-  name:name,
-  color:colors[i%colors.length],
-  voice:"",
-  pitch:i%2===0?1.15:0.85,
-  speaking:false
- }));
- const box=document.getElementById("characters");
- box.innerHTML="";
- if(!people.length){
-  box.textContent="कृपया नाम: डायलॉग के रूप में कहानी लिखें।";
-  return;
- }
- people.forEach((person,i)=>{
-  const div=document.createElement("div");
-  div.className="person";
-  div.innerHTML=`
-   <b>${escapeHTML(person.name)}</b>
-   <label>आवाज</label>
-   <select id="voice${i}">
-    <option value="default">डिवाइस की डिफॉल्ट आवाज</option>
-    <option value="male">पुरुष जैसी आवाज</option>
-    <option value="female">महिला जैसी आवाज</option>
-    <option value="child">बच्चे जैसी आवाज</option>
-   </select>`;
-  box.appendChild(div);
- });
- document.getElementById("status").textContent=
-  people.length+" किरदार मिले और "+lines.length+" डायलॉग तैयार हैं।";
- drawScene();
-}
-function escapeHTML(str){
- return str.replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function drawBackground(){
- const w=canvas.width,h=canvas.height;
- const bg=document.getElementById("background").value;
- let sky="#9bd8ff",ground="#79b85a";
- if(bg==="home"){sky="#e8d8c3";ground="#b68b65";}
- if(bg==="school"){sky="#a9d9ff";ground="#6da85d";}
- if(bg==="city"){sky="#b8d7ef";ground="#888";}
- if(bg==="forest"){sky="#b5dfb0";ground="#4c8b45";}
- ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
- ctx.fillStyle="#ffe28a";ctx.beginPath();
- ctx.arc(w*.82,h*.13,Math.min(w,h)*.07,0,Math.PI*2);ctx.fill();
- if(bg==="city"){
-  for(let i=0;i<7;i++){
-   let bw=w/8;
-   ctx.fillStyle=["#7d91a8","#637d99","#899db0"][i%3];
-   ctx.fillRect(i*bw,h*.35,bw-4,h*.4);
-   ctx.fillStyle="#ffe7a3";
-   for(let y=h*.39;y<h*.68;y+=24)
-    ctx.fillRect(i*bw+8,y,8,10);
-  }
- }else if(bg==="home"){
-  ctx.fillStyle="#c98d55";ctx.fillRect(w*.12,h*.37,w*.76,h*.35);
-  ctx.fillStyle="#9d4d3c";ctx.beginPath();
-  ctx.moveTo(w*.08,h*.38);ctx.lineTo(w*.5,h*.17);
-  ctx.lineTo(w*.92,h*.38);ctx.fill();
-  ctx.fillStyle="#63432e";ctx.fillRect(w*.43,h*.52,w*.14,h*.2);
- }else if(bg==="school"){
-  ctx.fillStyle="#f2d18c";ctx.fillRect(w*.12,h*.28,w*.76,h*.42);
-  ctx.fillStyle="#b84c42";ctx.fillRect(w*.08,h*.25,w*.84,h*.08);
-  ctx.fillStyle="#8bc7e8";
-  for(let i=0;i<3;i++)ctx.fillRect(w*(.22+i*.23),h*.38,w*.13,h*.12);
- }else{
-  for(let i=0;i<5;i++){
-   const x=w*(.08+i*.2);
-   ctx.fillStyle=bg==="forest"?"#397b42":"#8b5b35";
-   ctx.fillRect(x-5,h*.29,10,h*.25);
-   ctx.fillStyle=bg==="forest"?"#246b3a":"#398b4b";
-   ctx.beginPath();ctx.arc(x,h*.28,Math.min(w,h)*.09,0,Math.PI*2);ctx.fill();
-  }
- }
- ctx.fillStyle=ground;ctx.fillRect(0,h*.72,w,h*.28);
-}
-function drawPerson(x,y,person,index){
- const scale=Math.min(canvas.width,canvas.height)/360;
- const r=38*scale;
- ctx.save();
- ctx.translate(x,y);
- // शरीर
- ctx.fillStyle=person.color;
- ctx.beginPath();ctx.roundRect(-25*scale,0,50*scale,95*scale,12*scale);ctx.fill();
- // गर्दन
- ctx.fillStyle="#c9895e";
- ctx.fillRect(-7*scale,-8*scale,14*scale,17*scale);
- // चेहरा
- ctx.fillStyle="#d99a70";
- ctx.beginPath();ctx.arc(0,-35*scale,r,0,Math.PI*2);ctx.fill();
- // बाल
- ctx.fillStyle="#29252b";
- ctx.beginPath();ctx.arc(0,-49*scale,r*.94,Math.PI,Math.PI*2);ctx.fill();
- // आंखें
- ctx.fillStyle="white";
- ctx.beginPath();ctx.arc(-13*scale,-39*scale,7*scale,0,Math.PI*2);
- ctx.arc(13*scale,-39*scale,7*scale,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#222";
- ctx.beginPath();ctx.arc(-13*scale,-39*scale,3*scale,0,Math.PI*2);
- ctx.arc(13*scale,-39*scale,3*scale,0,Math.PI*2);ctx.fill();
- // मुंह
- ctx.fillStyle="#722f37";
- ctx.beginPath();
- if(person.speaking){
-  ctx.ellipse(0,-17*scale,7*scale,10*scale,0,0,Math.PI*2);
- }else{
-  ctx.ellipse(0,-18*scale,8*scale,2*scale,0,0,Math.PI*2);
- }
- ctx.fill();
- // नाम
- ctx.fillStyle="#14213d";
- ctx.font=`bold ${13*scale}px Arial`;
- ctx.textAlign="center";
- ctx.fillText(person.name,0,120*scale);
- ctx.restore();
-}
-function drawScene(){
- drawBackground();
- if(!people.length){
-  ctx.fillStyle="#24334b";
-  ctx.textAlign="center";
-  ctx.font="bold 22px Arial";
-  ctx.fillText("Bhaskar Cartoon Studio",canvas.width/2,canvas.height*.48);
-  ctx.font="15px Arial";
-  ctx.fillText("अपनी कहानी लिखकर किरदार पहचानें",canvas.width/2,canvas.height*.54);
-  return;
- }
- const w=canvas.width,h=canvas.height;
- const count=Math.min(people.length,4);
- people.slice(0,count).forEach((p,i)=>{
-  const x=count===1?w/2:w*(.2+i*.6/(count-1));
-  drawPerson(x,h*.65,p,i);
- });
-}
-function getVoice(person,index){
- const selected=document.getElementById("voice"+index)?.value||"default";
- const voices=window.speechSynthesis?.getVoices()||[];
- const hindi=voices.filter(v=>v.lang.toLowerCase().startsWith("hi"));
- if(selected==="default")return hindi[0]||voices[0]||null;
- if(selected==="female"){
-  return hindi.find(v=>/female|woman|heera|kalpana/i.test(v.name))||hindi[0]||voices[0]||null;
- }
- if(selected==="male"){
-  return hindi.find(v=>/male|man|ravi/i.test(v.name))||hindi[0]||voices[0]||null;
- }
- return hindi.find(v=>/child|kid/i.test(v.name))||hindi[0]||voices[0]||null;
-}
-function speakLine(line){
- return new Promise(resolve=>{
-  const index=people.findIndex(p=>p.name===line.name);
-  if(index<0){resolve();return;}
-  people.forEach(p=>p.speaking=false);
-  people[index].speaking=true;
-  activePerson=line.name;
-  drawScene();
-  document.getElementById("playStatus").textContent=
-   line.name+": "+line.dialogue;
-  if(!("speechSynthesis" in window)){
-   setTimeout(()=>{people[index].speaking=false;drawScene();resolve()},2500);
-   return;
-  }
-  const utter=new SpeechSynthesisUtterance(line.dialogue);
-  utter.lang="hi-IN";
-  utter.rate=0.95;
-  utter.pitch=people[index].pitch;
-  utter.voice=getVoice(people[index],index);
-  utter.onend=()=>{people[index].speaking=false;drawScene();resolve();};
-  utter.onerror=()=>{people[index].speaking=false;drawScene();resolve();};
-  window.speechSynthesis.speak(utter);
- });
-}
-async function playStory(){
- if(playing)return;
- parseStory();
- if(!people.length)makeCharacters();
- if(!lines.length){
-  alert("पहले नाम: डायलॉग के रूप में कहानी लिखें।");return;
- }
- playing=true;
- document.getElementById("playStatus").textContent="कहानी चल रही है...";
- for(current=0;current<lines.length&&playing;current++){
-  await speakLine(lines[current]);
- }
- playing=false;
- people.forEach(p=>p.speaking=false);
- drawScene();
- document.getElementById("playStatus").textContent="कहानी समाप्त";
-}
-function stopStory(){
- playing=false;
- if(window.speechSynthesis)window.speechSynthesis.cancel();
- people.forEach(p=>p.speaking=false);
- drawScene();
- document.getElementById("playStatus").textContent="रोक दिया गया";
-}
-function downloadImage(){
- drawScene();
- const a=document.createElement("a");
- a.download="Bhaskar-Cartoon-Studio.png";
- a.href=canvas.toDataURL("image/png");
- a.click();
-}
-resizeStage();
-if("speechSynthesis" in window){
- window.speechSynthesis.onvoiceschanged=()=>{};
-}
-</script>
+        <button class="feature" data-page="animation">
+          <span>🎬</span>
+          <b>Animation</b>
+          <small>एक्शन और मूवमेंट</small>
+        </button>
+
+        <button class="feature" data-page="backgrounds">
+          <span>🌄</span>
+          <b>Backgrounds</b>
+          <small>अपनी जगह चुनें</small>
+        </button>
+
+        <button class="feature" data-page="audio">
+          <span>🎵</span>
+          <b>Audio Studio</b>
+          <small>Music और Voice</small>
+        </button>
+
+        <button class="feature" data-page="projects">
+          <span>📁</span>
+          <b>My Projects</b>
+          <small>मेरे वीडियो</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>मेरे प्रोजेक्ट</h3>
+      <div id="project-list" class="empty-state">
+        <span>🎞️</span>
+        <p>अभी कोई प्रोजेक्ट नहीं है।</p>
+        <small>अपनी पहली Cartoon Story बनाएँ।</small>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="home">🏠<small>Home</small></button>
+    <button class="nav-item" data-page="characters">🧑‍🎤<small>Characters</small></button>
+    <button class="nav-item" data-page="create">＋<small>Create</small></button>
+    <button class="nav-item" data-page="projects">📁<small>Projects</small></button>
+  </nav>
+
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+
 </body>
 </html>
