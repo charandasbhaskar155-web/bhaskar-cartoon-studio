@@ -4,181 +4,413 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#0d1420">
-  <meta name="description" content="Bhaskar Cartoon Studio - Professional Animation Maker">
+  <meta name="description" content="Bhaskar Cartoon Studio - Professional Cartoon Animation Maker">
+
   <title>Bhaskar Cartoon Studio</title>
 
-  <link rel="stylesheet" href="css/app.css">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/app.css?v=3">
+
+  <!-- Extra responsive fixes -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .feature-icon svg,
+    .profile-btn svg {
+      display: block;
+      width: 23px !important;
+      height: 23px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 1.7 !important;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .feature {
+      min-width: 0;
+      min-height: 155px;
+      overflow: hidden;
+    }
+
+    .feature b {
+      font-size: 14px;
+    }
+
+    .feature small {
+      font-size: 11px;
+    }
+
+    .bottom-nav {
+      padding-bottom: 8px;
+    }
+
+    .nav-item span {
+      display: block;
+      font-size: 23px;
+      line-height: 27px;
+    }
+
+    .nav-item small {
+      font-size: 11px;
+    }
+
+    .welcome {
+      background: linear-gradient(135deg,#202c42,#111d30) !important;
+    }
+
+    .welcome h2 {
+      font-size: clamp(25px, 7vw, 34px);
+    }
+
+    .section {
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .welcome {
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header class="topbar">
+
   <div class="brand">
+
     <div class="brand-icon">B</div>
+
     <div>
       <h1>BHASKAR STUDIO</h1>
       <p>CREATIVE ANIMATION WORKSPACE</p>
     </div>
+
   </div>
 
-  <button class="profile-btn" aria-label="Profile">
+  <button class="profile-btn" type="button" aria-label="Profile">
+
     <svg viewBox="0 0 24 24">
       <circle cx="12" cy="8" r="4"/>
       <path d="M4 21c0-5 3-7 8-7s8 2 8 7"/>
     </svg>
+
   </button>
+
 </header>
 
+
+<!-- MAIN APPLICATION -->
 <main id="app">
 
+  <!-- WELCOME SECTION -->
   <section class="welcome">
+
     <span class="tag">PROFESSIONAL CREATIVE STUDIO</span>
 
-    <h2>Create Your<br>Own Animation.</h2>
+    <h2>
+      Create Your<br>
+      Own Animation.
+    </h2>
 
     <p>
       अपनी कल्पना को शानदार Animation Videos में बदलें।
       अपनी कहानी और अपने किरदार खुद बनाएँ।
     </p>
 
-    <button class="primary-btn" data-page="create">
+    <button
+      class="primary-btn"
+      type="button"
+      onclick="BhaskarNavigation.open('create')">
+
       ＋ Create New Project
+
     </button>
 
     <div class="welcome-footer">
       BHASKAR CARTOON STUDIO
     </div>
+
   </section>
 
+
+  <!-- WORKSPACE -->
   <section class="section">
 
     <div class="section-heading">
+
       <h3>Creative Workspace</h3>
+
       <p>अपने वीडियो बनाने के टूल चुनें</p>
+
     </div>
+
 
     <div class="feature-grid">
 
-      <button class="feature" data-page="characters">
+
+      <!-- CHARACTER STUDIO -->
+      <button
+        class="feature"
+        type="button"
+        onclick="BhaskarNavigation.open('characters')">
+
         <span class="feature-icon">
+
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="8" r="4"/>
             <path d="M4 21c0-5 3-7 8-7s8 2 8 7"/>
           </svg>
+
         </span>
+
         <b>Character Studio</b>
+
         <small>किरदार बनाएँ और चुनें</small>
+
         <span class="card-arrow">↗</span>
+
       </button>
 
-      <button class="feature" data-page="story">
+
+      <!-- STORY STUDIO -->
+      <button
+        class="feature"
+        type="button"
+        onclick="BhaskarNavigation.open('story')">
+
         <span class="feature-icon">
+
           <svg viewBox="0 0 24 24">
             <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/>
             <path d="M4 5.5v16.5M8 7h8M8 11h8"/>
           </svg>
+
         </span>
+
         <b>Story Studio</b>
+
         <small>कहानी और Scenes बनाएँ</small>
+
         <span class="card-arrow">↗</span>
+
       </button>
 
-      <button class="feature" data-page="animation">
+
+      <!-- ANIMATION STUDIO -->
+      <button
+        class="feature"
+        type="button"
+        onclick="BhaskarNavigation.open('animation')">
+
         <span class="feature-icon">
+
           <svg viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="16" rx="2"/>
             <path d="m10 8 6 4-6 4z"/>
           </svg>
+
         </span>
+
         <b>Animation Studio</b>
+
         <small>Action और Movement</small>
+
         <span class="card-arrow">↗</span>
+
       </button>
 
-      <button class="feature" data-page="backgrounds">
+
+      <!-- BACKGROUNDS -->
+      <button
+        class="feature"
+        type="button"
+        onclick="BhaskarNavigation.open('backgrounds')">
+
         <span class="feature-icon">
+
           <svg viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <circle cx="8.5" cy="8.5" r="1.5"/>
             <path d="m21 15-5-5L5 21"/>
           </svg>
+
         </span>
+
         <b>Background Library</b>
+
         <small>अपनी जगह चुनें</small>
+
         <span class="card-arrow">↗</span>
+
       </button>
 
-      <button class="feature" data-page="audio">
+
+      <!-- AUDIO STUDIO -->
+      <button
+        class="feature"
+        type="button"
+        onclick="BhaskarNavigation.open('audio')">
+
         <span class="feature-icon">
+
           <svg viewBox="0 0 24 24">
             <path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4M23 9v6"/>
           </svg>
+
         </span>
+
         <b>Audio Studio</b>
+
         <small>Voice और Background Music</small>
+
         <span class="card-arrow">↗</span>
+
       </button>
 
-      <button class="feature" data-page="projects">
+
+      <!-- PROJECTS -->
+      <button
+        class="feature"
+        type="button"
+        onclick="BhaskarNavigation.open('projects')">
+
         <span class="feature-icon">
+
           <svg viewBox="0 0 24 24">
             <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           </svg>
+
         </span>
+
         <b>My Projects</b>
+
         <small>आपके सभी प्रोजेक्ट</small>
+
         <span class="card-arrow">↗</span>
+
       </button>
 
     </div>
+
   </section>
 
+
+  <!-- RECENT PROJECTS -->
   <section class="section">
+
     <div class="section-heading">
+
       <h3>Recent Projects</h3>
+
       <p>आपके बनाए हुए वीडियो</p>
+
     </div>
 
     <div id="project-list" class="empty-state">
+
       <div class="empty-icon">＋</div>
+
       <p>No Projects Yet</p>
+
       <small>अपनी पहली Animation Story बनाएँ।</small>
+
     </div>
+
   </section>
 
 </main>
 
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
 
-  <button class="nav-item active" data-page="home">
+  <button
+    class="nav-item active"
+    type="button"
+    onclick="BhaskarNavigation.open('home')">
+
     <span>⌂</span>
     <small>Home</small>
+
   </button>
 
-  <button class="nav-item" data-page="characters">
+
+  <button
+    class="nav-item"
+    type="button"
+    onclick="BhaskarNavigation.open('characters')">
+
     <span>◉</span>
     <small>Characters</small>
+
   </button>
 
-  <button class="nav-item" data-page="create">
+
+  <button
+    class="nav-item"
+    type="button"
+    onclick="BhaskarNavigation.open('create')">
+
     <span>＋</span>
     <small>Create</small>
+
   </button>
 
-  <button class="nav-item" data-page="projects">
+
+  <button
+    class="nav-item"
+    type="button"
+    onclick="BhaskarNavigation.open('projects')">
+
     <span>▤</span>
     <small>Projects</small>
+
   </button>
 
 </nav>
 
-<!-- Application Modules -->
 
-<script src="js/storage.js"></script>
-<script src="js/characters.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/app.js"></script>
+<!-- JAVASCRIPT MODULES -->
+<script src="js/storage.js?v=3"></script>
+<script src="js/characters.js?v=3"></script>
+<script src="js/navigation.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+
+
+<!-- NAVIGATION FALLBACK -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  if (!window.BhaskarNavigation) {
+    console.error("Navigation module not loaded.");
+  }
+
+});
+
+</script>
 
 </body>
 </html>
