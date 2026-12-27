@@ -30,6 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
     "pilot", "chef", "business", "other"
   ];
 
+  const hairstyles = [
+    ["short", "Short Hair"],
+    ["long", "Long Hair"],
+    ["curly", "Curly Hair"],
+    ["spiky", "Spiky Hair"],
+    ["bald", "Bald"]
+  ];
+
   function safe(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
       "&": "&amp;",
@@ -38,6 +46,12 @@ document.addEventListener("DOMContentLoaded", () => {
       '"': "&quot;",
       "'": "&#39;"
     })[char]);
+  }
+
+  function validColor(value, fallback) {
+    return /^#[0-9a-fA-F]{6}$/.test(String(value || ""))
+      ? value
+      : fallback;
   }
 
   function getCharacters() {
@@ -59,6 +73,40 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="section-heading">
         <h3>${safe(title)}</h3>
         <p>${safe(description)}</p>
+      </div>
+    `;
+  }
+
+  /* =====================================
+     CHARACTER RENDERER CONNECTION
+  ===================================== */
+
+  function renderCharacterSVG(character = {}) {
+    if (
+      window.BhaskarCharacterRenderer &&
+      typeof BhaskarCharacterRenderer.render === "function"
+    ) {
+      return BhaskarCharacterRenderer.render(character);
+    }
+
+    return `
+      <div style="font-size:70px;text-align:center">👤</div>
+      <p style="text-align:center">Renderer loading...</p>
+    `;
+  }
+
+  function characterCardPreview(character) {
+    return `
+      <div style="
+        width:65px;
+        height:85px;
+        flex-shrink:0;
+        overflow:hidden;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">
+        ${renderCharacterSVG(character)}
       </div>
     `;
   }
@@ -257,7 +305,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 characters.length
                 ? characters.map(character => `
                   <div class="cc-saved">
-                    <div class="cc-mini">👤</div>
+
+                    ${characterCardPreview(character)}
 
                     <div class="cc-saved-info">
                       <b>${safe(character.name || "Unnamed Character")}</b>
@@ -305,6 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ===================================== */
 
   function renderCharacterForm(existing = null) {
+
     if (!window.BhaskarCharacters) {
       alert("Character module लोड नहीं हुआ।");
       return;
@@ -314,14 +364,37 @@ document.addEventListener("DOMContentLoaded", () => {
     const appearance = character.appearance || {};
 
     const currentProfession = character.profession || "student";
+    const currentHair = character.hairStyle || "short";
 
-    let professionOptions = professions.map(profession => `
+    const professionOptions = professions.map(profession => `
       <option
         value="${profession}"
         ${currentProfession === profession ? "selected" : ""}>
         ${profession.charAt(0).toUpperCase() + profession.slice(1)}
       </option>
     `).join("");
+
+    const hairstyleOptions = hairstyles.map(style => `
+      <option
+        value="${style[0]}"
+        ${currentHair === style[0] ? "selected" : ""}>
+        ${style[1]}
+      </option>
+    `).join("");
+
+    const initialCharacter = {
+      ...character,
+      name: character.name || "Your Character",
+      gender: character.gender || "Male",
+      age: character.age ?? 10,
+      profession: currentProfession,
+      hairStyle: currentHair,
+      appearance: {
+        skinColor: validColor(appearance.skinColor, "#e9b58b"),
+        hairColor: validColor(appearance.hairColor, "#29201c"),
+        dressColor: validColor(appearance.dressColor, "#2876d2")
+      }
+    };
 
     app.innerHTML = `
       <section class="cc-page">
@@ -337,30 +410,24 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="cc-layout">
 
           <div class="cc-preview-card">
-            <div class="cc-preview-title">Preview</div>
+            <div class="cc-preview-title">Live Character Preview</div>
 
             <div class="cc-preview">
               <div id="character-preview" style="
-                text-align:center;
-                padding:35px 10px;
+                width:100%;
+                max-width:300px;
+                height:390px;
+                margin:auto;
+                overflow:hidden;
               ">
-                <div style="
-                  width:100px;
-                  height:100px;
-                  margin:auto;
-                  border-radius:50%;
-                  background:${safe(appearance.skinColor || "#e9b58b")};
-                  border:5px solid ${safe(appearance.hairColor || "#29201c")};
-                  display:flex;
-                  align-items:center;
-                  justify-content:center;
-                  font-size:55px;
-                ">👤</div>
-
-                <h3 id="preview-name" style="margin-top:15px">
-                  ${safe(character.name || "Your Character")}
-                </h3>
+                ${renderCharacterSVG(initialCharacter)}
               </div>
+
+              <h3
+                id="preview-name"
+                style="text-align:center;margin-top:10px">
+                ${safe(initialCharacter.name)}
+              </h3>
             </div>
 
             <div class="cc-preview-footer">
@@ -388,12 +455,12 @@ document.addEventListener("DOMContentLoaded", () => {
               <label>Gender</label>
               <select name="gender">
                 <option value="Male"
-                  ${character.gender === "Male" ? "selected" : ""}>
+                  ${initialCharacter.gender === "Male" ? "selected" : ""}>
                   Male
                 </option>
 
                 <option value="Female"
-                  ${character.gender === "Female" ? "selected" : ""}>
+                  ${initialCharacter.gender === "Female" ? "selected" : ""}>
                   Female
                 </option>
               </select>
@@ -408,18 +475,30 @@ document.addEventListener("DOMContentLoaded", () => {
                 value="${safe(character.age ?? 10)}"
               >
 
+              <label>Hairstyle</label>
+              <select name="hairStyle">
+                ${hairstyleOptions}
+              </select>
+
               <label>Skin Color</label>
               <input
                 name="skinColor"
                 type="color"
-                value="${safe(appearance.skinColor || "#e9b58b")}"
+                value="${initialCharacter.appearance.skinColor}"
               >
 
               <label>Hair Color</label>
               <input
                 name="hairColor"
                 type="color"
-                value="${safe(appearance.hairColor || "#29201c")}"
+                value="${initialCharacter.appearance.hairColor}"
+              >
+
+              <label>Dress Color</label>
+              <input
+                name="dressColor"
+                type="color"
+                value="${initialCharacter.appearance.dressColor}"
               >
 
               <label>Profession</label>
@@ -446,14 +525,46 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
 
     const form = document.getElementById("character-form");
+
     const nameInput = form.querySelector('[name="name"]');
     const previewName = document.getElementById("preview-name");
+    const preview = document.getElementById("character-preview");
 
-    nameInput.addEventListener("input", () => {
-      previewName.textContent = nameInput.value || "Your Character";
-    });
+    /* LIVE PREVIEW UPDATE */
+
+    function updatePreview() {
+
+      const data = new FormData(form);
+
+      const liveCharacter = {
+        ...initialCharacter,
+
+        name: String(data.get("name") || "Your Character"),
+        gender: data.get("gender"),
+        age: Number(data.get("age")) || 0,
+        hairStyle: data.get("hairStyle"),
+        profession: data.get("profession"),
+
+        appearance: {
+          skinColor: validColor(data.get("skinColor"), "#e9b58b"),
+          hairColor: validColor(data.get("hairColor"), "#29201c"),
+          dressColor: validColor(data.get("dressColor"), "#2876d2")
+        }
+      };
+
+      preview.innerHTML = renderCharacterSVG(liveCharacter);
+
+      previewName.textContent =
+        liveCharacter.name || "Your Character";
+    }
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("change", updatePreview);
+
+    /* SAVE CHARACTER */
 
     form.addEventListener("submit", event => {
+
       event.preventDefault();
 
       const data = new FormData(form);
@@ -468,11 +579,15 @@ document.addEventListener("DOMContentLoaded", () => {
         name: String(data.get("name") || "").trim(),
         gender: data.get("gender"),
         age: age,
+        hairStyle: data.get("hairStyle"),
+
         appearance: {
           ...appearance,
-          skinColor: data.get("skinColor"),
-          hairColor: data.get("hairColor")
+          skinColor: validColor(data.get("skinColor"), "#e9b58b"),
+          hairColor: validColor(data.get("hairColor"), "#29201c"),
+          dressColor: validColor(data.get("dressColor"), "#2876d2")
         },
+
         profession: data.get("profession")
       };
 
@@ -482,6 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
+
         if (existing) {
           BhaskarCharacters.update(existing.id, details);
         } else {
@@ -503,6 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ===================================== */
 
   function renderComingSoon(page) {
+
     const title = pages[page] || "Studio";
 
     const descriptions = {
@@ -618,14 +735,14 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  // Character module के लिए भी Open method
   if (window.BhaskarCharacters) {
     window.BhaskarCharacters.open = function() {
       openPage("characters");
     };
   }
 
-  // Initial Screen
+  /* INITIAL SCREEN */
+
   renderHome();
   setActive("home");
 
